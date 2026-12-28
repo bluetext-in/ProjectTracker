@@ -102,7 +102,7 @@
  "title": "BlueTEXT Project Tracker",
  "icon": "🗂️",
  "home": "p-home",
- "modified": "2026-12-28T20:15:43.203Z",
+ "modified": "2026-12-28T21:06:56.054Z",
  "emojis": [],
  "people": [],
  "pages": [
@@ -112,7 +112,7 @@
    "icon": "🗂️",
    "parent": null,
    "created": "2026-12-28T07:36:40.873Z",
-   "updated": "2026-12-28T20:15:43.203Z",
+   "updated": "2026-12-28T21:06:56.054Z",
    "blocks": [
     {
      "id": "b-my6yrlbf0h6hl",
@@ -134,12 +134,12 @@
      "id": "b-sum-total",
      "type": "callout",
      "icon": "📊",
-     "html": "<b>16% done</b> — 15 of 95 tasks finished.<br>⬜ <b>48</b> to do · 🔵 <b>0</b> in progress · 🟣 <b>31</b> needs review · 🔴 <b>1</b> blocked · ✅ <b>15</b> done"
+     "html": "<b>15% done</b> — 15 of 99 tasks finished.<br>⬜ <b>51</b> to do · 🔵 <b>0</b> in progress · 🟣 <b>32</b> needs review · 🔴 <b>1</b> blocked · ✅ <b>15</b> done"
     },
     {
      "id": "b-sum-a0",
      "type": "bullet",
-     "html": "<b>Games</b>: 8 of 14 done · 6 open"
+     "html": "<b>Games</b>: 8 of 15 done · 7 open"
     },
     {
      "id": "b-sum-a1",
@@ -149,17 +149,17 @@
     {
      "id": "b-sum-a2",
      "type": "bullet",
-     "html": "<b>Tools</b>: 2 of 37 done · 35 open"
+     "html": "<b>Tools</b>: 2 of 38 done · 36 open"
     },
     {
      "id": "b-sum-a3",
      "type": "bullet",
-     "html": "<b>Content & blog</b>: 1 of 3 done · 2 open"
+     "html": "<b>Content & blog</b>: 1 of 5 done · 4 open"
     },
     {
      "id": "b-sum-a4",
      "type": "bullet",
-     "html": "<b>SEO & ads</b>: 3 of 42 done · 39 open"
+     "html": "<b>SEO & ads</b>: 3 of 43 done · 40 open"
     },
     {
      "id": "b-sum-a5",
@@ -332,9 +332,14 @@
      "html": "🟣 T-88 Speed: defer ads script, lazy Games shelves, compress inlined CSS, page caching"
     },
     {
+     "id": "b-sum-o32",
+     "type": "bullet",
+     "html": "🟣 T-96 Full browser QA of games, hub, home, menus, blog, tutorials, software and translated pages: fixes committed"
+    },
+    {
      "id": "b-sum-t",
      "type": "p",
-     "html": "<i>Counts update automatically whenever a task changes. Last update 2026-12-28 20:15 UTC. Full list: open <b>Tasks</b>.</i>"
+     "html": "<i>Counts update automatically whenever a task changes. Last update 2026-12-28 21:06 UTC. Full list: open <b>Tasks</b>.</i>"
     },
     {
      "id": "b-my6yrlbf27e10",
@@ -543,7 +548,7 @@
       "name": "ID",
       "type": "unique_id",
       "prefix": "T",
-      "next": 96
+      "next": 100
      },
      {
       "id": "c-ct",
@@ -643,12 +648,17 @@
    "icon": "📝",
    "parent": null,
    "created": "2026-12-28T07:36:40.873Z",
-   "updated": "2026-12-28T16:51:52.922Z",
+   "updated": "2026-12-28T21:06:56.053Z",
    "blocks": [
     {
      "id": "b-my6yrlbf9dpn2",
      "type": "p",
      "html": "Newest first. Added with <code>node tools/tracker.mjs log</code>."
+    },
+    {
+     "id": "b-my7rpl11090l5",
+     "type": "bullet",
+     "html": "<b>2026-12-28</b> Full browser QA across games, hub, home, menus, blog, tutorials, software and translated pages; fixes committed. · Website · Claude Code"
     },
     {
      "id": "b-my7ill220ebks",
@@ -3487,6 +3497,94 @@
     ],
     "c-agent": [
      "o-agent-1"
+    ]
+   },
+   "blocks": []
+  },
+  {
+   "id": "p-t96",
+   "title": "Full browser QA of games, hub, home, menus, blog, tutorials, software and translated pages: fixes committed",
+   "icon": "",
+   "parent": "p-tasks",
+   "created": "2026-12-28T21:06:55.823Z",
+   "updated": "2026-12-28T21:06:55.823Z",
+   "props": {
+    "c-st": "o-st-review",
+    "c-id": 96,
+    "c-pri": "o-pri-high",
+    "c-proj": "o-proj-website",
+    "c-area": [
+     "o-area-games",
+     "o-area-tools"
+    ],
+    "c-agent": [
+     "o-agent-0"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "b-my7rpkuo037mf",
+     "type": "p",
+     "html": "7 testers used every page in a real browser. Key fixes: mobile menu (was unusable on phones), Klondike (could not be won), category pages (35 games missing), 38 software pages scrolled sideways on phones, several game win/Play-again bugs. Awaiting push."
+    }
+   ]
+  },
+  {
+   "id": "p-t97",
+   "title": "Default social share image (og:image) for all pages",
+   "icon": "",
+   "parent": "p-tasks",
+   "created": "2026-12-28T21:06:55.884Z",
+   "updated": "2026-12-28T21:06:55.884Z",
+   "props": {
+    "c-st": "o-st-todo",
+    "c-id": 97,
+    "c-pri": "o-pri-medium",
+    "c-proj": "o-proj-website",
+    "c-area": [
+     "o-area-seo"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "b-my7rpkwd0pp6q",
+     "type": "p",
+     "html": "508 pages have no preview image when shared on WhatsApp/LinkedIn/X. Needs a 1200x630 PNG made from the logo."
+    }
+   ]
+  },
+  {
+   "id": "p-t98",
+   "title": "Tutorials: previous/next links and capitalisation of acronyms in titles (OWASP etc.)",
+   "icon": "",
+   "parent": "p-tasks",
+   "created": "2026-12-28T21:06:55.939Z",
+   "updated": "2026-12-28T21:06:55.939Z",
+   "props": {
+    "c-st": "o-st-todo",
+    "c-id": 98,
+    "c-pri": "o-pri-low",
+    "c-proj": "o-proj-website",
+    "c-area": [
+     "o-area-content"
+    ]
+   },
+   "blocks": []
+  },
+  {
+   "id": "p-t99",
+   "title": "Tutorials: review code samples for factual errors",
+   "icon": "",
+   "parent": "p-tasks",
+   "created": "2026-12-28T21:06:55.998Z",
+   "updated": "2026-12-28T21:06:55.998Z",
+   "props": {
+    "c-st": "o-st-todo",
+    "c-id": 99,
+    "c-pri": "o-pri-low",
+    "c-proj": "o-proj-website",
+    "c-area": [
+     "o-area-content"
     ]
    },
    "blocks": []
