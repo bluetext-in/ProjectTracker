@@ -7,6 +7,7 @@ It is published at https://project.bluetext.in via GitHub Pages. **Everything he
 - `index.html` — the tracker app ([offidia](https://github.com/cr545l/offidia), MIT) with our data inside
   `<script type="application/offidia+json" id="offidia-doc">`. Pages: Home, Tasks (database), Changelog, Agent rules.
 - `tools/tracker.mjs` — the only supported way for agents to change data. Node built-ins, no install.
+  Every write also refreshes the **Progress** counts on the Home page (`summary` refreshes them on demand).
 - `CNAME` — the custom domain for GitHub Pages. Do not change.
 
 ## Workflow (every time)

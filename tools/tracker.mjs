@@ -7,6 +7,7 @@
 //        [--status todo] [--agent "Claude Code"] [--due 2027-01-10] [--notes "text"] [--link URL]
 //   node tools/tracker.mjs update T-12 [--status done] [--priority Low] [--notes "append text"] [--link URL] [--agent NAME]
 //   node tools/tracker.mjs log "What happened" [--project Website] [--agent NAME] [--commit abc123]
+//   node tools/tracker.mjs summary     (refresh the Progress counts on the Home page; every write does this too)
 //   node tools/tracker.mjs init        (rebuild the document from scratch; refuses if tasks exist unless --force)
 import fs from "node:fs";
 import path from "node:path";
@@ -43,7 +44,43 @@ function read() {
   if (!m) throw new Error("offidia document block not found in index.html");
   return { html, doc: JSON.parse(m[2]) };
 }
+// Progress summary on the Home page: rebuilt on every write so counts are always current.
+const STATUS_ICON = { todo: "⬜", doing: "🔵", review: "🟣", blocked: "🔴", done: "✅" };
+function refreshSummary(doc) {
+  const home = doc.pages.find((p) => p.id === (doc.home || "p-home"));
+  const db = doc.pages.find((p) => p.id === "p-tasks");
+  if (!home || !db || !db.db) return;
+  const all = doc.pages.filter((p) => p.parent === "p-tasks" && p.props);
+  const by = (k) => all.filter((r) => r.props["c-st"] === `o-st-${k}`).length;
+  const total = all.length, done = by("done"), pct = total ? Math.round((done / total) * 100) : 0;
+  const parts = STATUS.map(([k, name]) => `${STATUS_ICON[k]} <b>${by(k)}</b> ${name.toLowerCase()}`);
+  const areaProp = db.db.props.find((p) => p.id === "c-area");
+  const areaLines = (areaProp ? areaProp.options : []).map((o) => {
+    const rs = all.filter((r) => (r.props["c-area"] || []).includes(o.id));
+    if (!rs.length) return null;
+    const d = rs.filter((r) => r.props["c-st"] === "o-st-done").length;
+    return `<b>${o.name}</b>: ${d} of ${rs.length} done · ${rs.length - d} open`;
+  }).filter(Boolean);
+  const open = all.filter((r) => r.props["c-st"] !== "o-st-done" && r.props["c-st"] !== "o-st-todo")
+    .sort((a, b) => a.props["c-id"] - b.props["c-id"])
+    .map((r) => `${STATUS_ICON[(STATUS.find(([k]) => r.props["c-st"] === `o-st-${k}`) || ["todo"])[0]]} T-${r.props["c-id"]} ${esc(r.title)}`);
+  const blocks = [
+    { id: "b-sum-h", type: "h2", html: "Progress" },
+    { id: "b-sum-total", type: "callout", icon: "📊", html: `<b>${pct}% done</b> — ${done} of ${total} tasks finished.<br>${parts.join(" · ")}` },
+    ...areaLines.map((h, i) => ({ id: "b-sum-a" + i, type: "bullet", html: h })),
+  ];
+  if (open.length) {
+    blocks.push({ id: "b-sum-oh", type: "h3", html: "Being worked on now" });
+    open.forEach((h, i) => blocks.push({ id: "b-sum-o" + i, type: "bullet", html: h }));
+  }
+  blocks.push({ id: "b-sum-t", type: "p", html: `<i>Counts update automatically whenever a task changes. Last update ${now().slice(0, 16).replace("T", " ")} UTC. Full list: open <b>Tasks</b>.</i>` });
+  const rest = home.blocks.filter((b) => !String(b.id).startsWith("b-sum-"));
+  const at = Math.min(rest.findIndex((b) => b.type === "callout") + 1 || 1, rest.length);
+  home.blocks = [...rest.slice(0, at), ...blocks, ...rest.slice(at)];
+  home.updated = now();
+}
 function write(html, doc) {
+  refreshSummary(doc);
   doc.modified = now();
   const json = JSON.stringify(doc, null, 1).replace(/<\/(script)/gi, "<\\/$1");
   const out = html.replace(RE, (_, a, __, c) => `${a}\n${json}\n${c}`);
@@ -177,6 +214,8 @@ try {
     if (o.commit) bits.push(`· <code>${esc(String(o.commit).slice(0, 12))}</code>`);
     page.blocks.splice(1, 0, { id: bid(), type: "bullet", html: bits.join(" ") });
     page.updated = now(); write(html, doc); console.log("Logged");
+  } else if (cmd === "summary") {
+    const { html, doc } = read(); write(html, doc); console.log("Progress summary refreshed");
   } else if (cmd === "list" || !cmd) {
     const { doc } = read(); const db = tasksDb(doc);
     let list = rows(doc);
@@ -185,6 +224,6 @@ try {
     for (const r of list.sort((a, b) => a.props["c-id"] - b.props["c-id"]))
       console.log(`T-${r.props["c-id"]}\t${label(db, "c-st", r.props["c-st"]).padEnd(12)}\t${label(db, "c-pri", r.props["c-pri"]).padEnd(6)}\t${label(db, "c-proj", r.props["c-proj"]).padEnd(12)}\t${r.title}`);
   } else {
-    console.log("Commands: list, add, update, log, init");
+    console.log("Commands: list, add, update, log, summary, init");
   }
 } catch (e) { console.error("Error: " + e.message); process.exit(1); }
